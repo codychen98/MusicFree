@@ -8,7 +8,6 @@ import { showPanel } from "@/components/panels/usePanel";
 import { useI18N } from "@/core/i18n";
 import { ROUTE_PATH, useNavigate } from "@/core/router";
 import TrackPlayer from "@/core/trackPlayer";
-import { checkUpdateAndShowResult } from "@/hooks/useCheckUpdate.ts";
 import NativeUtils from "@/native/utils";
 import rpx from "@/utils/rpx";
 import { useScheduleCloseCountDown } from "@/utils/scheduleClose";
@@ -161,22 +160,14 @@ function HomeDrawer(props: any) {
                         </ListItem.ListItemText>
                     </ListItem>
 
-                    <ListItem
-                        withHorizontalPadding
-                        key={"update"}
-                        onPress={() => {
-                            checkUpdateAndShowResult(true);
-                        }}>
+                    <ListItem withHorizontalPadding key={"update"}>
                         <ListItem.ListItemIcon
                             icon={"arrow-path"}
                             width={rpx(48)}
                         />
-                        <ListItem.Content title={t("sidebar.checkUpdate")} />
-                        <ListItem.ListItemText
-                            position="right"
-                            fontSize="subTitle">
-                            {`${t("sidebar.currentVersion")}${deviceInfoModule.getVersion()}`}
-                        </ListItem.ListItemText>
+                        <ListItem.Content
+                            title={`${t("sidebar.currentVersion")}${deviceInfoModule.getVersion()}`}
+                        />
                     </ListItem>
                     <ListItem
                         withHorizontalPadding
